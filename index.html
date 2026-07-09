@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>宿題マネージャー</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div>
+        <h1>宿題マネージャー</h1>
+        <p>宿題の管理、手伝い、記録をかんたんに。</p>
+      </div>
+      <div class="stats">
+        <div class="stat-card"><span id="stat-total">0</span><small>合計タスク</small></div>
+        <div class="stat-card"><span id="stat-pending">0</span><small>未完了</small></div>
+        <div class="stat-card"><span id="stat-completed">0</span><small>完了済み</small></div>
+      </div>
+    </header>
+
+    <main>
+      <section class="form-panel">
+        <h2>宿題を追加</h2>
+        <form id="task-form">
+          <div class="grid">
+            <label>タイトル<input type="text" id="title" placeholder="例: 数学の問題集" required></label>
+            <label>教科<input type="text" id="subject" placeholder="例: 数学" required></label>
+            <label>期限<input type="date" id="dueDate" required></label>
+            <label>優先度
+              <select id="priority">
+                <option value="低">低</option>
+                <option value="中" selected>中</option>
+                <option value="高">高</option>
+              </select>
+            </label>
+          </div>
+          <label>メモ<textarea id="notes" rows="3" placeholder="必要であれば詳細を入力"></textarea></label>
+          <div class="actions">
+            <button type="submit" class="primary">追加する</button>
+            <button type="button" id="clear-all">すべて消去</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="filters-panel">
+        <h2>絞り込み</h2>
+        <div class="grid filters">
+          <label>教科<input type="text" id="filter-subject" placeholder="教科で絞り込み"></label>
+          <label>状態
+            <select id="filter-status">
+              <option value="all">すべて</option>
+              <option value="pending">未完了</option>
+              <option value="completed">完了</option>
+            </select>
+          </label>
+          <label>期限まで<input type="date" id="filter-due"></label>
+        </div>
+      </section>
+
+      <section class="task-list-panel">
+        <h2>宿題一覧</h2>
+        <div id="task-list" class="task-list"></div>
+      </section>
+
+      <section class="history-panel">
+        <h2>完了履歴</h2>
+        <div id="history-list" class="task-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
